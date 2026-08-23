@@ -23,8 +23,6 @@ function AdminOrder() {
         }
         const data = await res.json();
         setOrders([...data]);
-        console.log("ORDERS");
-        console.log(data);
       } catch (error) {
         console.log("FETCH ERROR ", error);
       }
