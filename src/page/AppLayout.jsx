@@ -33,7 +33,7 @@ function AppLayout() {
   );
 
   return (
-    <div className="bg-yellow-50  min-h-screen flex flex-col  ">
+    <div className="bg-cream  min-h-screen flex flex-col  ">
       <Header />
       <main className="flex flex-1">
         <Outlet />

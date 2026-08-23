@@ -11,7 +11,7 @@ function Header() {
     useSelector((state) => state.flower);
   console.log(cart);
   return (
-    <header className=" bg-yellow-300 header flex items-center justify-between text-2xl font-medium    border-gray-200 p-4 h-20">
+    <header className=" bg-muted-rose header flex items-center justify-between text-2xl font-medium    border-gray-200 p-4 h-20">
       <div className="flex shrink-0 ">
         <Link to="/" onClick={() => dispatch(categorySelect("all"))}>
           Petals & Posies
@@ -21,7 +21,7 @@ function Header() {
         <NavBar />
         <Link
           to="/weddings-events"
-          className=" transition-colors duration-300 hover:bg-amber-100"
+          className=" transition-colors duration-300 text-primary hover:bg-amber-100"
         >
           Weddings & Events
         </Link>
