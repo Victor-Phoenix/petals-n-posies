@@ -2,7 +2,6 @@ import { useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
 
 function ProductList() {
-  // if (!Array.isArray(flowerList)) return <p>No Products Found</p>;
   const { flowerList, selectedCategory, isLoading } = useSelector(
     (state) => state.flower,
   );

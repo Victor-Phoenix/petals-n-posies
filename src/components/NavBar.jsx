@@ -16,6 +16,10 @@ function NavBar() {
   const { selectedCategory } = useSelector((state) => state.flower);
   const dispatch = useDispatch();
 
+  /**
+   * When user select category to view flowers, filter flower list to selected category
+   * @param {string} category - value used to filter flower list
+   */
   function handleFilter(category) {
     dispatch(categorySelect(category));
     navigate("/"); // Navigate to the home page after selecting a category

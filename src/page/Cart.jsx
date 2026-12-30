@@ -18,8 +18,6 @@ function Cart() {
   const dispatch = useDispatch();
 
   const proceedToPayment = async () => {
-    console.log("BUTTON CLICKED"); // add this as first line
-    console.log("Cart items:", cart);
     if (cart.length < 1) {
       alert("Please add a item to cart");
       return;
@@ -42,11 +40,8 @@ function Cart() {
       },
     );
 
-    console.log("Status:", orderResponse.status);
     const order = await orderResponse.json();
-    console.log("Order response:", order);
 
-    console.log("Sending payload:", JSON.stringify(orderPayload));
     // STOP if order creation failed
     if (!orderResponse.ok) {
       console.error("Order creation failed:", order);
@@ -66,7 +61,6 @@ function Cart() {
     window.location.href = stripeUrl;
   };
 
-  console.log(deliveryDate);
   return (
     <div className=" flex flex-col p-2 mx-auto w-full max-w-xl justify-between border-gray-900  border bg-gray-100 ">
       <h3>Shopping Cart</h3>

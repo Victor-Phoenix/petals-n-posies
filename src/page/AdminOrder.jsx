@@ -8,7 +8,6 @@ function AdminOrder() {
   useEffect(function () {
     async function getOrders() {
       const token = localStorage.getItem("token");
-      console.log("INSIDE GET ORDER");
       try {
         const res = await fetch(
           `${import.meta.env.VITE_API_URL}/api/orders/getAll`,
@@ -31,7 +30,6 @@ function AdminOrder() {
   }, []);
 
   async function handleChange(orderId, newStatus) {
-    console.log("GRRRRRRRRR");
     try {
       const token = localStorage.getItem("token");
       const res = await fetch(

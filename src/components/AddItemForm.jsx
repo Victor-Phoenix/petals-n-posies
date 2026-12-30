@@ -22,6 +22,10 @@ function AddItemForm({ onClose, initialData }) {
     initialData ? initialData : flowerCreate,
   );
 
+  /**
+   * Used to update categories selected in the array
+   * @param {string} cat - Category that is being added to array
+   */
   function toggleCategories(cat) {
     const isSelected = flower.categories.includes(cat);
     if (isSelected) {
@@ -32,25 +36,35 @@ function AddItemForm({ onClose, initialData }) {
     } else {
       setFlower({ ...flower, categories: [...flower.categories, cat] });
     }
-    console.log(flower.categories);
   }
 
-  function handleUpdateBase(field, value) {
+  /**
+   * Updates flower object
+   *
+   * @param {string} field - name of variable that is being updated
+   * @param {*} value - value to update field
+   */
+  function handleUpdateFlower(field, value) {
     setFlower({ ...flower, [field]: value });
   }
 
+  /**
+   * Updates variants array inside flower object
+   *
+   * @param {string} field - name of variable that is being updated
+   * @param {string | number} value - value that is being updated for targeted variable
+   * @param {number} index - number used to ensure that correct variant is being updated
+   */
   function handleVariantChange(field, value, index) {
-    console.log(`Field: ${field}`);
-    console.log(`Value: ${value}`);
-    console.log(`Index: ${index}`);
     const updatedVariant = flower.variants.map((variant, i) =>
       i === index ? { ...variant, [field]: value } : variant,
     );
-    console.log(`updatedVariant: ${updatedVariant}`);
-    console.log(`variant: ${flower.variants?.[0]?.imageUrl}`);
     setFlower({ ...flower, variants: updatedVariant });
   }
 
+  /**
+   * Add another variant in variants array
+   */
   function addVariant() {
     const newVariant = {
       type: "",
@@ -60,16 +74,32 @@ function AddItemForm({ onClose, initialData }) {
     setFlower({ ...flower, variants: [...flower.variants, newVariant] });
   }
 
+  /**
+   * Removes variant element inside variants array
+   *
+   * @param {number} position -
+   */
   function deleteVariant(position) {
     const update = flower.variants.filter(
       (element, index) => index !== position,
     );
-    console.log(update);
+
     setFlower({ ...flower, variants: update });
   }
-  // Look into how this works
+  /**
+   * Types already chosen across all variants (e.g. ["Standard", "Premium"]),
+   * with blank rows left out. Each option in the type dropdown checks this
+   * list to disable types another variant has taken.
+   */
   const takenTypes = flower.variants.map((v) => v.type).filter((t) => t !== "");
 
+  /**
+   * Saves the flower form. Updates the existing flower if it has an id,
+   * otherwise creates a new one. Stops with an alert if any variant has no
+   * type selected. On success, refreshes the flower list and closes the form.
+   *
+   * @returns {Promise<void>}
+   */
   async function saveItem() {
     for (const v of flower.variants) {
       if (v.type === "") {
@@ -164,7 +194,7 @@ function AddItemForm({ onClose, initialData }) {
             type="text"
             value={flower.name}
             onChange={(e) => {
-              handleUpdateBase("name", e.target.value);
+              handleUpdateFlower("name", e.target.value);
             }}
           />
         </label>
@@ -177,7 +207,7 @@ function AddItemForm({ onClose, initialData }) {
             type="text"
             value={flower.sku}
             onChange={(e) => {
-              handleUpdateBase("sku", e.target.value);
+              handleUpdateFlower("sku", e.target.value);
             }}
           />
         </label>
@@ -270,15 +300,17 @@ function AddItemForm({ onClose, initialData }) {
                 }}
               />
             </label>
-            <label>Description: </label>
-            <input
-              required
-              placeholder="im a placeholder"
-              value={variant.description}
-              onChange={(e) => {
-                handleVariantChange("description", e.target.value, index);
-              }}
-            />
+            <label>
+              Description:
+              <input
+                required
+                placeholder="im a placeholder"
+                value={variant.description}
+                onChange={(e) => {
+                  handleVariantChange("description", e.target.value, index);
+                }}
+              />
+            </label>
           </div>
         ))}
         <div className="flex justify-between">

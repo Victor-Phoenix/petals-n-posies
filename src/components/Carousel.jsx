@@ -9,6 +9,10 @@ const bannerImages = [
 function Carousel() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const navigate = useNavigate();
+
+  /**
+   * Iterates through each image after 7 seconds
+   */
   useEffect(() => {
     const intervalId = setInterval(() => {
       setCurrentImageIndex((prevIndex) => {

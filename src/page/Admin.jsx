@@ -44,10 +44,6 @@ function Admin() {
     }
   }
 
-  useEffect(() => {
-    // console.log(editFlower);
-  });
-
   return (
     <>
       {showAddItem && (
